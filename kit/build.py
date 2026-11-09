@@ -163,7 +163,7 @@ def main():
 
 def probe_size(path):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(path)], capture_output=True, text=True, check=True).stdout
-    return out.strip().split(",")
+    return [v for v in out.strip().split(",") if v][:2]  # some encoders leave a trailing comma
 
 
 def render_stills(root, project, theme, band, plan, caps):
@@ -175,6 +175,10 @@ def render_stills(root, project, theme, band, plan, caps):
             f'<circle cx="10" cy="11" r="3.2" fill="{theme["mark_accent"]}"/><circle cx="22" cy="11" r="3.2" fill="{theme["mark_accent"]}"/>'
             f'<circle cx="16" cy="22" r="3.2" fill="none" stroke="{theme["mark_line"]}" stroke-width="1.6" stroke-dasharray="2 2"/>'
             f'<path d="M13 11h6M11.6 13.8 14.2 19M20.4 13.8 17.8 19" stroke="{theme["mark_line"]}" stroke-width="1.6" stroke-linecap="round"/></svg>') if project.get("mark", True) else ""
+    if project.get("mark_svg"):
+        # A project's own logo instead of the kit's mark: a path to an SVG, relative to the project folder.
+        svg = (root / project["mark_svg"]).expanduser().read_text()
+        mark = re.sub(r"<\?xml[^>]*>", "", svg).replace("<svg ", '<svg class="mark" ', 1)
     values = {
         **{k: str(v) for k, v in theme.items() if not k.startswith("_")},
         "font_display": "file://" + str(fonts / theme["font_display"]),

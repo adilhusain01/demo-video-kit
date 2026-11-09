@@ -72,3 +72,13 @@ These were refused in auto mode, rightly, and are the user's to do:
 - If the product's server serves the site from its own address, the page and its API share one origin and no CORS is needed; the judges' URL never changes.
 - A dashboard that runs a long job per click should start it in the background and stream lines through a state endpoint the page polls, instead of holding the request open for a minute.
 - Serve video with HEAD and byte-range support, or Safari and iPhones won't play it.
+
+## Browser extensions and short social cuts (ETHGlobalists, 9 Nov 2026)
+
+- agent-browser loads an unpacked extension with `--extension <folder>` on the first command of a session, so an extension demo records at an exact 1920x1080 with no Chrome infobar. The take script lives in the product repo (`docs/demo/record.sh` in ETHGlobalists).
+- Scroll with `eval "window.scrollBy({ top: N, behavior: 'smooth' })"` instead of `scroll down N`; the footage glides instead of jumping.
+- A page that rewrites its own URL (ETHGlobal restores the last search when you land on `/showcase`) makes back-navigation tests flaky. Test with explicit filters in the URL.
+- A silent, captioned cut works for X, where video autoplays muted. Add a silent audio track (`-f lavfi -i anullsrc`) to the upload copy; some uploaders refuse a file with no audio stream.
+- `kit/sheet.py` overlaps rows when frames differ a lot; for cue reading, a montage of labelled single frames (`ffmpeg -ss t -frames:v 1` then `magick montage -label`) was easier to read.
+- agent-browser's recordings report `1920,1080,` from ffprobe (trailing comma); `probe_size` now drops empty fields.
+- A project can use its own logo on the cards: `"mark_svg": "assets/logo.svg"` in project.json. The `umbra` theme is Adil's web house style (paper, ink, gold; Bodoni Moda and Mulish).
