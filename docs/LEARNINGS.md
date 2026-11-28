@@ -82,3 +82,11 @@ These were refused in auto mode, rightly, and are the user's to do:
 - `kit/sheet.py` overlaps rows when frames differ a lot; for cue reading, a montage of labelled single frames (`ffmpeg -ss t -frames:v 1` then `magick montage -label`) was easier to read.
 - agent-browser's recordings report `1920,1080,` from ffprobe (trailing comma); `probe_size` now drops empty fields.
 - A project can use its own logo on the cards: `"mark_svg": "assets/logo.svg"` in project.json. The `umbra` theme is Adil's web house style (paper, ink, gold; Bodoni Moda and Mulish).
+
+## A silent, captioned walkthrough (Ironclad Lounge, 27 Nov 2026)
+
+- build.py times captions from voice files, or 2.6 words a second without them, which is fast for reading. For a cut with no voice, write a silent mp3 per line (`ffmpeg -f lavfi -i anullsrc -t <words/2.2 + 0.6>`) into `assets/vo/<scene>-<k>.mp3`: the captions then stay up long enough to read, and the file gets a silent audio track that uploaders accept.
+- A line queued behind a long one can land after its event. Keep the first line of a scene short when the first event comes within a few seconds.
+- Ghostty's "Restart to Complete Update" notice sits in the bottom-right corner of the window. Trim the crop's height or update Ghostty before a take.
+- `zcash-devtool inspect --lookup` printed nothing for a txid mined minutes earlier. Show the txid on zexplorer instead; its page says "PRIVATE ONLY" and counts the Ironwood actions, which proves the same point better.
+- A site's live console (buttons that run the real system) records well headless with agent-browser: click with `find text "<label>" click`, then poll `document.body.innerText` for the verdict before stopping.
